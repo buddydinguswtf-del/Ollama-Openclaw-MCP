@@ -63,6 +63,43 @@ Any tool-calling model works; swap names in the config/harness. Sizing guide
 for 16 GB VRAM: 14B Q4 fits with ~32K context; 8B is faster and, measured on
 function-calling benchmarks, can beat the 14B at pure tool loops.
 
+### Normal (non-abliterated) models
+
+The models above are abliterated builds (refusal behavior removed). If you
+prefer standard, unmodified models, pull these instead — same commands, swap
+the names in the config/harness:
+
+```powershell
+ollama pull qwen3:14b              # standard main text/tool model (~9.3 GB)
+ollama pull qwen3:8b               # faster agent/tool-loop model (~5.2 GB)
+ollama pull qwen3-vl:8b            # standard vision model (~6.2 GB)
+ollama pull qwen3-embedding:0.6b   # embeddings for local memory/RAG (~639 MB)
+ollama pull gpt-oss:20b            # MoE agentic model, 128K context (~14 GB)
+ollama pull qwen3.5:9b             # newer multimodal model, 256K context (~6.6 GB)
+```
+
+- `qwen3:14b` — drop-in replacement for the abliterated 14B; same 40,960
+  native context cap, so keep the 32,768 `num_ctx` sizing below.
+- `qwen3:8b` — roughly twice as fast as the 14B and measured slightly better
+  on function-calling benchmarks; good default for OpenClaw/pc-agent tool
+  loops, with the 14B kept for reasoning/chat.
+- `qwen3-vl:8b` — drop-in replacement for the abliterated vision model
+  (screenshots, documents, the BlueStacks vision loop).
+- `qwen3-embedding:0.6b` — small embedder for OpenClaw memory search/RAG;
+  far stronger than the MiniLM model on the NPU service.
+- `gpt-oss:20b` — mixture-of-experts (3.6B active), built for agentic tool
+  calling, fast on 16 GB VRAM but tight at full context; pair with the q8_0
+  KV cache below and a moderate `num_ctx`. It is a reasoning model, so first
+  token is slower on hard prompts.
+- `qwen3.5:9b` — newer generation, natively multimodal. Reports conflict on
+  Ollama's tool-call parsing for this model: verify tool calls in the harness
+  (`python ollama_harness.py "what time is it" --model qwen3.5:9b`) before
+  trusting it in OpenClaw.
+
+Note: normal models refuse some requests the abliterated builds do not. That
+is the only functional difference for this setup — tool calling, context
+sizing, and config are otherwise identical.
+
 Recommended environment variables (Settings → Environment Variables, user level):
 
 ```
