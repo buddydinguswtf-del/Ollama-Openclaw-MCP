@@ -1,0 +1,233 @@
+{
+  "agents": {
+    "defaults": {
+      "model": {
+        "primary": "ollama/huihui_ai/qwen3-abliterated:14b"
+      },
+      "models": {
+        "ollama/huihui_ai/qwen3-abliterated:14b": {
+          "params": {
+            "num_ctx": 131072
+          }
+        },
+        "ollama/huihui_ai/qwen3-vl-abliterated:8b": {
+          "params": {
+            "num_ctx": 131072
+          }
+        }
+      },
+      "workspace": "C:\\Users\\<YOUR_USER>\\.openclaw\\workspace"
+    },
+    "entries": {
+      "main": {
+        "agentDir": "C:\\Users\\<YOUR_USER>\\.openclaw\\agents\\main\\agent",
+        "identity": {
+          "name": "main"
+        },
+        "name": "main",
+        "workspace": "C:\\Users\\<YOUR_USER>\\.openclaw\\workspace"
+      }
+    }
+  },
+  "bindings": [
+    {
+      "agentId": "main",
+      "match": {
+        "accountId": "default",
+        "channel": "telegram"
+      }
+    }
+  ],
+  "channels": {
+    "telegram": {
+      "botToken": {
+        "id": "CHANNEL_SETUP_0439A4CBA3C5F4031CF1F44BE56B3145",
+        "provider": "default",
+        "source": "store"
+      },
+      "enabled": false,
+      "groups": {
+        "*": {
+          "requireMention": true
+        }
+      }
+    }
+  },
+  "commands": {
+    "ownerAllowFrom": [
+      "account:telegram:default:8428871276"
+    ]
+  },
+  "gateway": {
+    "auth": {
+      "mode": "token",
+      "token": "<REDACTED_GENERATE_YOUR_OWN>"
+    },
+    "bind": "loopback",
+    "mode": "local",
+    "nodes": {
+      "commands": {
+        "allow": [
+          "file.stat",
+          "file.fetch",
+          "dir.list",
+          "dir.fetch",
+          "file.write",
+          "file.create",
+          "fs.listDir",
+          "terminal.upload"
+        ]
+      }
+    },
+    "port": 18789,
+    "tailscale": {
+      "mode": "off"
+    }
+  },
+  "hooks": {
+    "internal": {
+      "entries": {
+        "session-memory": {
+          "enabled": true
+        }
+      }
+    }
+  },
+  "meta": {
+    "lastTouchedVersion": "2026.12.10",
+    "migrations": {
+      "modelPolicyAllowlist": true,
+      "skillLibraryToolSplit": true,
+      "skillWorkshopPlugin": true
+    }
+  },
+  "models": {
+    "mode": "merge",
+    "providers": {
+      "ollama": {
+        "api": "ollama",
+        "apiKey": "<REDACTED_GENERATE_YOUR_OWN>",
+        "baseUrl": "http://127.0.0.1:11434",
+        "models": [
+          {
+            "compat": {
+              "supportsTools": true
+            },
+            "contextWindow": 131072,
+            "cost": {
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "input": 0,
+              "output": 0
+            },
+            "id": "huihui_ai/qwen3-abliterated:14b",
+            "input": [
+              "text"
+            ],
+            "name": "huihui_ai/qwen3-abliterated:14b",
+            "reasoning": true,
+            "params": {
+              "num_ctx": 131072
+            }
+          },
+          {
+            "compat": {
+              "supportsTools": true
+            },
+            "contextWindow": 131072,
+            "cost": {
+              "cacheRead": 0,
+              "cacheWrite": 0,
+              "input": 0,
+              "output": 0
+            },
+            "id": "huihui_ai/qwen3-vl-abliterated:8b",
+            "input": [
+              "text",
+              "image"
+            ],
+            "name": "huihui_ai/qwen3-vl-abliterated:8b",
+            "reasoning": true,
+            "params": {
+              "num_ctx": 131072
+            }
+          }
+        ]
+      }
+    }
+  },
+  "plugins": {
+    "entries": {
+      "file-transfer": {
+        "config": {
+          "nodes": {
+            "57fe44524b2ed931863e5902088aa65c7cc786863119fdf0544c0d60fdfed389": {
+              "allowReadPaths": [
+                "**"
+              ],
+              "allowWritePaths": [
+                "**"
+              ]
+            }
+          },
+          "policyVersion": 2
+        },
+        "enabled": true
+      },
+      "ollama": {
+        "enabled": true
+      },
+      "telegram": {
+        "enabled": true
+      }
+    }
+  },
+  "telemetry": {
+    "consentedAt": "2026-12-13T17:14:34.714Z",
+    "enabled": false
+  },
+  "tools": {
+    "exec": {
+      "host": "gateway",
+      "mode": "full"
+    },
+    "profile": "full",
+    "web": {
+      "search": {
+        "enabled": true,
+        "provider": "ollama"
+      }
+    }
+  },
+  "wizard": {
+    "accessMode": "full",
+    "lastRunAt": "2026-12-14T02:22:55.921Z",
+    "lastRunCommand": "doctor",
+    "lastRunMode": "local",
+    "lastRunVersion": "2026.12.10",
+    "securityAcknowledgedAt": "2026-12-13T17:14:32.962Z"
+  },
+  "skills": {
+    "entries": {
+      "openai-whisper-api": {
+        "enabled": false
+      },
+      "sherpa-onnx-tts": {
+        "enabled": false
+      }
+    }
+  },
+  "mcp": {
+    "servers": {
+      "pc-agent": {
+        "command": "python",
+        "args": [
+          "C:\\Users\\<YOUR_USER>\\Downloads\\pc_mcp_server.py"
+        ],
+        "env": {
+          "PC_AGENT_URL": "http://127.0.0.1:8765"
+        }
+      }
+    }
+  }
+}

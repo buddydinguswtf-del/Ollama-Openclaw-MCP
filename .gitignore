@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+*.log
+*.wav
+*.png
+.env
+*.token
+openclaw.json
+STOP_ADB_LOOP
