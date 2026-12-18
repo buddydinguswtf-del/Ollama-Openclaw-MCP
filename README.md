@@ -12,6 +12,9 @@ Reference hardware this was built/tested on: Intel Core Ultra 9 285K, 32 GB RAM,
 NVIDIA RTX 5060 Ti 16 GB, Intel AI Boost NPU, Windows 11, 1920×1080.
 Most pieces work on lesser hardware; model choice is the main constraint.
 
+
+> **Want it installed for you?** [Local AI PC Premium](https://buddydingus.gumroad.com/l/ampxfg) is the one-click installer version: silent autostart, skills pack, backup script, and troubleshooting FAQ from real setup issues. $29.
+
 ---
 
 ## What's in here
